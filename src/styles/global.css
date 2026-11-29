@@ -201,8 +201,29 @@ a {
 } 
 .frame img.spread.active{ display:block; }
 
-.frame{ display:none; }
-.work.expanded .frame{ display:block; }
+/* Rideau : la place s'ouvre et l'image se dévoile de haut en bas */
+.frame {
+  margin-top: 0;
+  margin-bottom: calc(-100% / var(--frame-ratio));
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    margin-top 0.55s ease,
+    margin-bottom 0.55s ease,
+    clip-path 0.55s ease,
+    visibility 0s linear 0.55s;
+}
+.work.expanded .frame {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-3);
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    margin-top 0.55s ease,
+    margin-bottom 0.55s ease,
+    clip-path 0.55s ease,
+    visibility 0s;
+}
 
 
 .slides {
@@ -354,7 +375,8 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .nav,
-  .expand {
+  .expand,
+  .frame {
     transition: none;
   }
 }
@@ -581,9 +603,7 @@ body.copyright-mode .about {
 .work-line {
   text-decoration: none;
 }
-.frame {
-  transition: aspect-ratio 0.2s ease;
-}
+
 .event-credit {
   position: absolute;
   left: calc(var(--space-2) + 3.6em); /* à droite du compteur, sur la même ligne */
