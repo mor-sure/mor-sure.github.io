@@ -201,15 +201,12 @@ a {
 } 
 .frame img.spread.active{ display:block; }
 
-/* Rideau sur place : la place s'ouvre d'un coup, l'image se dévoile de haut en bas */
+/* Rideau : la place s'ouvre d'un coup, l'image elle-même se dévoile de haut en bas */
 .frame {
   margin-top: 0;
   margin-bottom: calc(-100% / var(--frame-ratio));
-  clip-path: inset(0 0 100% 0);
   visibility: hidden;
-  will-change: clip-path;
   transition:
-    clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1),
     margin-top 0s 0.6s,
     margin-bottom 0s 0.6s,
     visibility 0s 0.6s;
@@ -217,13 +214,14 @@ a {
 .work.expanded .frame {
   margin-top: var(--space-2);
   margin-bottom: var(--space-3);
-  clip-path: inset(0 0 0 0);
   visibility: visible;
-  transition:
-    clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1),
-    margin-top 0s,
-    margin-bottom 0s,
-    visibility 0s;
+  transition: none;
+}
+.frame .art {
+  clip-path: inset(0 0 100% 0);
+}
+.work.expanded .frame .art {
+  clip-path: inset(0 0 0 0);
 }
 
 
@@ -705,7 +703,9 @@ figcaption {
 }
 
 .frame .art {
-  transition: filter 0.3s ease;
+  transition:
+    filter 0.3s ease,
+    clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* Ordinateur : couleur au survol de la souris ou au focus clavier */
@@ -787,4 +787,10 @@ h1.site-name {
 }
 .event-credit {
   left: 0;
+}
+/* Réduire les animations : pas de rideau */
+@media (prefers-reduced-motion: reduce) {
+  .frame .art {
+    transition: none;
+  }
 }
