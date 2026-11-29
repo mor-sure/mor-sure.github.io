@@ -201,28 +201,8 @@ a {
 } 
 .frame img.spread.active{ display:block; }
 
-/* Rideau : la place s'ouvre d'un coup, l'image elle-même se dévoile de haut en bas */
-.frame {
-  margin-top: 0;
-  margin-bottom: calc(-100% / var(--frame-ratio));
-  visibility: hidden;
-  transition:
-    margin-top 0s 0.6s,
-    margin-bottom 0s 0.6s,
-    visibility 0s 0.6s;
-}
-.work.expanded .frame {
-  margin-top: var(--space-2);
-  margin-bottom: var(--space-3);
-  visibility: visible;
-  transition: none;
-}
-.frame .art {
-  clip-path: inset(0 0 100% 0);
-}
-.work.expanded .frame .art {
-  clip-path: inset(0 0 0 0);
-}
+.frame{ display:none; }
+.work.expanded .frame{ display:block; }
 
 
 .slides {
@@ -703,9 +683,7 @@ figcaption {
 }
 
 .frame .art {
-  transition:
-    filter 0.3s ease,
-    clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: filter 0.3s ease;
 }
 
 /* Ordinateur : couleur au survol de la souris ou au focus clavier */
@@ -788,9 +766,4 @@ h1.site-name {
 .event-credit {
   left: 0;
 }
-/* Réduire les animations : pas de rideau */
-@media (prefers-reduced-motion: reduce) {
-  .frame .art {
-    transition: none;
-  }
-}
+
