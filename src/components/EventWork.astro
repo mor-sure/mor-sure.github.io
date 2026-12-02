@@ -2,7 +2,7 @@
 import { Picture, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { PAGE_WIDTH, FRAME_RATIO, FRAME_WIDTH, MM_SCALE } from '../lib/scale';
-import { noOrphans } from '../lib/typo';
+import { noOrphans, plainText } from '../lib/typo';
 
 type Work = CollectionEntry<'works'>;
 export type EventWorkEntry = Omit<Work, 'data'> & { data: Extract<Work['data'], { type: 'event' }> };
@@ -14,6 +14,7 @@ interface Props {
 
 const { work, eager = false } = Astro.props;
 const { title, date, caption, event_images: images, width_mm, height_mm, categories } = work.data;
+const plainTitle = plainText(title);
 
 const frameHeightPx = FRAME_WIDTH / FRAME_RATIO;
 const coverWidthPx = Math.round(width_mm * MM_SCALE);
@@ -27,11 +28,10 @@ const fullImages = await Promise.all(
 ---
 
 <figure class="work work-event" data-categories={categories?.join(' ') ?? ''}>
-  <span class="work-line">
-    <span class="work-date" set:html={'’' + date.slice(2).replace('-', '.')} />
-  <span class="work-title" set:html={noOrphans(` ${title}.`)} />
-  <span class="caption-full" set:html={noOrphans(` ${caption}`)} />
-  </span>
+  <div class="work-line">
+    <h2 class="work-heading"><button type="button" class="work-toggle" aria-expanded="false"><span class="work-date" set:html={'’' + date.slice(2).replace('-', '.')} /><span class="work-title" set:html={noOrphans(` ${title}.`)} /></button></h2>
+    <span class="caption-full" set:html={noOrphans(` ${caption}`)} />
+  </div>
 
   <div
     class="frame on-cover"
@@ -51,7 +51,7 @@ const fullImages = await Promise.all(
                 height={coverHeightPx}
                 densities={[1, 2]}
                 class="art"
-                alt={slide.alt ?? title}
+                alt={slide.alt ?? `${plainTitle}, image ${i + 1} of ${images.length}`}
                 loading={eager ? 'eager' : 'lazy'}
                 fetchpriority={eager ? 'high' : undefined}
               />
@@ -70,7 +70,7 @@ const fullImages = await Promise.all(
                 height={Math.round(PAGE_WIDTH * (slide.src.height / slide.src.width))}
                 densities={[1, 2]}
                 class="art"
-                alt={slide.alt ?? title}
+                alt={slide.alt ?? `${plainTitle}, image ${i + 1} of ${images.length}`}
                 loading="lazy"
               />
               {slide.credit && <p class="event-credit" set:html={slide.credit} />}
@@ -83,16 +83,16 @@ const fullImages = await Promise.all(
     {
       images.length > 1 && (
         <>
-          <button class="nav prev" data-prev aria-label={`${title}: previous image`}>
+          <button class="nav prev" data-prev aria-label={`${plainTitle}: previous image`}>
             ‹
           </button>
-          <button class="nav next" data-next aria-label={`${title}: next image`}>
+          <button class="nav next" data-next aria-label={`${plainTitle}: next image`}>
             ›
           </button>
         </>
       )
     }
-    <button class="expand" data-expand aria-label={`${title}: expand image`}>⤢</button>
+    <button class="expand" data-expand aria-label={`${plainTitle}: expand image`}>⤢</button>
     {images.length > 1 && <span class="count" data-count aria-hidden="true" />}
   </div>
 
@@ -111,6 +111,7 @@ const fullImages = await Promise.all(
     work.querySelector('.work-line')?.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) return;
       work.classList.toggle('expanded');
+      work.querySelector('.work-toggle')?.setAttribute('aria-expanded', String(work.classList.contains('expanded')));
     });
 
     work.dataset.ready = '';

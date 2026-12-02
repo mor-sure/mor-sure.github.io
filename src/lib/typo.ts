@@ -23,3 +23,8 @@ export function noOrphans(html: string): string {
     )
     .join('');
 }
+
+/** Texte brut pour les attributs (alt, aria-label) : balises retirées, espaces nettoyés. */
+export function plainText(html: string): string {
+  return html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+}

@@ -832,3 +832,35 @@ h1.site-name {
 .copyright-page .legal-notice {
   margin-top: 1.4em;
 }
+
+/* Titres de projet : h2 + bouton, sans changement visuel (clavier et lecteurs d'écran) */
+.work-heading {
+  display: inline;
+  margin: 0;
+  font: inherit;
+}
+.work-toggle {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .work:not(.expanded) .work-heading {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .work:not(.expanded) .work-toggle {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    max-width: 100%;
+  }
+}

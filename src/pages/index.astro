@@ -81,7 +81,8 @@ const photo = entry ? (await entry()).default : undefined;
     e.preventDefault();
     const works = document.querySelectorAll('.work');
     const anyCollapsed = [...works].some((w) => !w.classList.contains('expanded'));
-    works.forEach((w) => w.classList.toggle('expanded', anyCollapsed));
+       works.forEach((w) => w.classList.toggle('expanded', anyCollapsed));
+    document.querySelectorAll('.work-toggle').forEach((b) => b.setAttribute('aria-expanded', String(anyCollapsed)));
     toggleAllBtn.textContent = anyCollapsed ? 'Collapse All' : 'Expand All';
   });
 </script>
