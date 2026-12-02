@@ -17,12 +17,11 @@ export const RATIO = 1.25;
 export const PAGE_WIDTH = 520;
 
 /**
- * Width : height of every project's frame. Fixed site-wide — A2 portrait
- * (420×594mm), the largest format any cover or spread needs to fit inside.
- * Covers render at their real proportional size; spreads render at a fixed
- * size regardless of the cover.
+ * Width : height of every project's frame. Fixed site-wide — A3 portrait
+ * (297×420mm). Covers render at their real proportional size; a cover
+ * bigger than A3 (the A2 poster) is scaled down to fit the frame.
  */
-export const FRAME_RATIO = 420 / 594;
+export const FRAME_RATIO = 297 / 420;
 
 /**
  * Pixels per millimetre for every cover, fixed and hand-tuned rather than
@@ -32,6 +31,9 @@ export const FRAME_RATIO = 420 / 594;
  * a new work never changes how the existing ones look.
  */
 export const MM_SCALE = 1.2;
+
+/** Frame width on screen: A3 width (297mm) at MM_SCALE, about 356px. */
+export const FRAME_WIDTH = Math.round(297 * MM_SCALE);
 
 type Work = CollectionEntry<'works'>;
 

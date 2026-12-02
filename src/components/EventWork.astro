@@ -1,7 +1,7 @@
 ---
 import { Picture, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { PAGE_WIDTH, FRAME_RATIO, MM_SCALE } from '../lib/scale';
+import { PAGE_WIDTH, FRAME_RATIO, FRAME_WIDTH, MM_SCALE } from '../lib/scale';
 import { noOrphans } from '../lib/typo';
 
 type Work = CollectionEntry<'works'>;
@@ -15,10 +15,10 @@ interface Props {
 const { work, eager = false } = Astro.props;
 const { title, date, caption, event_images: images, width_mm, height_mm, categories } = work.data;
 
-const frameHeightPx = PAGE_WIDTH / FRAME_RATIO;
+const frameHeightPx = FRAME_WIDTH / FRAME_RATIO;
 const coverWidthPx = Math.round(width_mm * MM_SCALE);
 const coverHeightPx = Math.round(height_mm * MM_SCALE);
-const coverWidthPct = (coverWidthPx / PAGE_WIDTH) * 100;
+const coverWidthPct = (coverWidthPx / FRAME_WIDTH) * 100;
 const coverHeightPct = (coverHeightPx / frameHeightPx) * 100;
 
 const fullImages = await Promise.all(

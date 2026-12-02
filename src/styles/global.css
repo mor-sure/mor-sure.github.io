@@ -172,6 +172,9 @@ a {
 
 .frame {
   width: 100%;
+  max-width: var(--frame-width);
+  margin-left: auto;
+  margin-right: auto;
   aspect-ratio: var(--frame-ratio);
   position: relative;
   background: var(--bg);

@@ -1,7 +1,7 @@
 ---
 import { Picture, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { PAGE_WIDTH, FRAME_RATIO, MM_SCALE } from '../lib/scale';
+import { PAGE_WIDTH, FRAME_RATIO, FRAME_WIDTH, MM_SCALE } from '../lib/scale';
 import { noOrphans } from '../lib/typo';
 
 type Work = CollectionEntry<'works'>;
@@ -34,10 +34,10 @@ const captionPreview =
 // frame's size — a physically bigger cover renders bigger, letterboxed inside
 // the same fixed frame as a physically smaller one. Expressed as a percentage
 // of the frame so it stays responsive as the frame itself scales.
-const frameHeightPx = PAGE_WIDTH / FRAME_RATIO;
+const frameHeightPx = FRAME_WIDTH / FRAME_RATIO;
 const coverWidthPx = Math.round(width_mm * MM_SCALE);
 const coverHeightPx = Math.round(height_mm * MM_SCALE);
-const coverWidthPct = (coverWidthPx / PAGE_WIDTH) * 100;
+const coverWidthPct = (coverWidthPx / FRAME_WIDTH) * 100;
 const coverHeightPct = (coverHeightPx / frameHeightPx) * 100;
 
 // A separate, larger source for the lightbox — the inline carousel thumbnails
