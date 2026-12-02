@@ -265,8 +265,8 @@ a {
      frame — clamps rather than overflows it. 94% (rather than 100%) leaves
      a visible margin even for a true-A2 poster, so its edges read against
      the frame instead of touching it exactly. */
-  max-width: 94%;
-  max-height: 94%;
+  max-width: 84%;
+  max-height: 84%;
 }
 
 /* Slide 2+ — spreads: fill the frame — its ratio matches an A4 spread — not
@@ -777,4 +777,37 @@ h1.site-name {
 }
 .expand {
   justify-content: flex-end;
+}
+
+/* Repères dans l'image : 16 px des bords partout, textes et agrandissement 10 px, flèches 16 px */
+.count,
+.event-credit,
+.expand {
+  height: auto;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+.count,
+.event-credit {
+  display: block;
+}
+.count {
+  top: var(--space-2);
+  bottom: auto;
+  left: var(--space-2);
+}
+.event-credit {
+  top: auto;
+  bottom: var(--space-2);
+  left: var(--space-2);
+}
+.expand {
+  top: var(--space-2);
+  bottom: auto;
+  right: var(--space-2);
+  width: auto;
+  font-size: 10px;
+}
+.nav {
+  font-size: 16px;
 }
