@@ -770,3 +770,11 @@ h1.site-name {
   left: 0;
 }
 
+
+/* Alignements : crédit sur le compteur (gauche), agrandissement sur la flèche (droite) */
+.event-credit {
+  left: var(--space-2);
+}
+.expand {
+  justify-content: flex-end;
+}
