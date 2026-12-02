@@ -23,7 +23,7 @@ const coverWidthPct = (coverWidthPx / FRAME_WIDTH) * 100;
 const coverHeightPct = (coverHeightPx / frameHeightPx) * 100;
 
 const fullImages = await Promise.all(
-  images.map((slide) => getImage({ src: slide.src, width: 1800, format: 'webp', quality: 85 }))
+  images.map((slide) => getImage({ src: slide.src, width: 1600, format: 'webp', quality: 80 }))
 );
 ---
 

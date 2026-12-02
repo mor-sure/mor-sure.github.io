@@ -46,7 +46,7 @@ const coverHeightPct = (coverHeightPx / frameHeightPx) * 100;
 // on-demand "look closer" view where print detail should hold up. ~1800px
 // wide at quality 85 lands close to 600KB per image.
 const fullImages = await Promise.all(
-  images.map((slide) => getImage({ src: slide.src, width: 1800, format: 'webp', quality: 85 }))
+  images.map((slide) => getImage({ src: slide.src, width: 1600, format: 'webp', quality: 80 }))
 );
 ---
 
