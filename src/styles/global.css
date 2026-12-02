@@ -827,3 +827,8 @@ h1.site-name {
   color: #fff;
   mix-blend-mode: difference;
 }
+
+/* Mentions légales, sous le copyright */
+.copyright-page .legal-notice {
+  margin-top: 1.4em;
+}
