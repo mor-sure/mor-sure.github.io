@@ -811,3 +811,20 @@ h1.site-name {
 .nav {
   font-size: 16px;
 }
+
+/* Contour de focus : seulement au clavier, pas après un clic */
+.nav:focus:not(:focus-visible),
+.expand:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Photos d'événement (image 2 et suivantes) : elles remplissent tout le cadre */
+.work-event .slide:not([data-cover]) .art {
+  object-fit: cover;
+}
+
+/* Flèches : inversion automatique, comme le compteur (visibles sur image sombre) */
+.nav {
+  color: #fff;
+  mix-blend-mode: difference;
+}
