@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap');
 /* Licensed for web use, but the file never enters the repo — see .gitignore
    and .github/workflows/deploy.yml. 404s harmlessly in dev/on forks without
    the deploy secret, falling through to STIX Two Text below. */
@@ -56,7 +55,7 @@ body {
   padding: 1.5rem 0 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Kormelink', 'STIX Two Text', serif;
+  font-family: 'Kormelink', serif;
   font-weight: 400;
   font-size: var(--sm);
   line-height: 1.2;
