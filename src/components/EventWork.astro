@@ -95,8 +95,6 @@ const fullImages = await Promise.all(
     <button class="expand" data-expand aria-label={`${plainTitle}: expand image`}>⤢</button>
     {images.length > 1 && <span class="count" data-count aria-hidden="true" />}
   </div>
-
-  {images.length > 1 && <div class="dots" data-dots />}
 </figure>
 
 <script>
@@ -150,20 +148,12 @@ const fullImages = await Promise.all(
       });
     }
 
-    const dotsWrap = work.querySelector<HTMLElement>('[data-dots]');
-    if (dotsWrap && total > 1) {
-      slides.forEach((_, i) => {
-        const dot = document.createElement('button');
-        if (i === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goToIndex(i));
-        dotsWrap.append(dot);
-      });
-           const dots = [...dotsWrap.children];
+    // Compteur (1/2…) mis à jour au défilement.
+    if (total > 1) {
       const count = work.querySelector<HTMLElement>('[data-count]');
       if (count) count.textContent = `1/${total}`;
       slidesEl.addEventListener('scroll', () => {
         const i = current();
-        dots.forEach((dot, di) => dot.classList.toggle('active', di === i));
         if (count) count.textContent = `${i + 1}/${total}`;
         frame?.classList.toggle('on-cover', i === 0);
       });
