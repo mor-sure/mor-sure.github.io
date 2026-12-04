@@ -347,6 +347,13 @@ a {
   transition: opacity 0.15s;
 }
 
+/* Zone de toucher d'environ 44 px autour du signe, sans le déplacer ni le grossir. */
+.expand::after {
+  content: '';
+  position: absolute;
+  inset: -17px;
+}
+
 .count {
   position: absolute;
   top: var(--space-2);
