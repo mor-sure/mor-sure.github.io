@@ -42,7 +42,7 @@ const fullImages = await Promise.all(
 
 <figure class="work work-print" data-categories={categories?.join(' ') ?? ''}>
   <div class="work-line">
-    <h2 class="work-heading"><button type="button" class="work-toggle" aria-expanded="false"><span class="work-date" set:html={'’' + date.slice(2).replace('-', '.')} /><span class="work-title" set:html={noOrphans(` ${title}.`)} /></button></h2>
+    <h2 class="work-heading"><span class="work-toggle" role="button" tabindex="0" aria-expanded="false"><span class="work-date" set:html={'’' + date.slice(2).replace('-', '.')} /><span class="work-title" set:html={noOrphans(` ${title}.`)} /></span></h2>
     <span class="caption-full" set:html={noOrphans(` ${caption}`)} />
   </div>
 
@@ -118,6 +118,13 @@ work.querySelector('.work-line')?.addEventListener('click', (e) => {
   if ((e.target as HTMLElement).closest('a')) return;
   work.classList.toggle('expanded');
   work.querySelector('.work-toggle')?.setAttribute('aria-expanded', String(work.classList.contains('expanded')));
+});
+// Clavier : Entrée ou Espace sur le titre ouvre et ferme le projet.
+work.querySelector('.work-toggle')?.addEventListener('keydown', (e) => {
+  const key = (e as KeyboardEvent).key;
+  if (key !== 'Enter' && key !== ' ') return;
+  e.preventDefault();
+  (e.currentTarget as HTMLElement).click();
 });
 
     // Reveals the arrows: without JS they would render but do nothing.

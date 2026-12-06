@@ -192,23 +192,15 @@ a {
   display: inline;
 }
 
-/* Titre de projet : h2 + bouton, sans changement visuel
-   (clavier et lecteurs d'écran). */
+/* Titre de projet : h2 + élément « bouton » (role="button"), sans changement
+   visuel. Un vrai <button> forme un bloc : la légende passerait à la ligne
+   après un titre long. */
 .work-heading {
   display: inline;
   margin: 0;
   font: inherit;
 }
 .work-toggle {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: left;
   cursor: pointer;
 }
 
