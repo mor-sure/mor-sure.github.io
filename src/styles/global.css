@@ -204,6 +204,33 @@ a {
   cursor: pointer;
 }
 
+/* Projet fermé : date et titre sur une seule ligne, titre coupé par « … »
+   (ordinateur et téléphone). */
+.work:not(.expanded) .work-line {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.work:not(.expanded) .work-heading {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.work:not(.expanded) .work-toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  max-width: 100%;
+}
+.work:not(.expanded) .work-title {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* --- cadre et images ----------------------------------------------------- */
 
 /* Cadre A3, centré sous le texte, visible seulement quand le projet est ouvert. */
@@ -583,35 +610,9 @@ footer {
   :root {
     --gutter: 16px;
   }
-
+  
   /* Lignes des légendes sur toute la largeur. */
   .work-line {
     text-wrap: wrap;
-  }
-
-  /* Projet fermé : date et titre sur une ligne, titre coupé par « … ». */
-  .work:not(.expanded) .work-line {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-  }
-  .work:not(.expanded) .work-heading {
-    display: block;
-    flex: 0 1 auto;
-    min-width: 0;
-  }
-  .work:not(.expanded) .work-toggle {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    max-width: 100%;
-  }
-  .work:not(.expanded) .work-title {
-    display: block;
-    flex: 0 1 auto;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }
