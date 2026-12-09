@@ -5,7 +5,7 @@ title: <i>What’s a Question You’re Asking Yourself Right Now?</i>, Alexander
 date: 2026-04
 categories:
   - features
-caption: "Contributed a question. "
+caption: "Contributed the question: When is silence the best answer? "
 width_mm: 75
 height_mm: 112
 images:
