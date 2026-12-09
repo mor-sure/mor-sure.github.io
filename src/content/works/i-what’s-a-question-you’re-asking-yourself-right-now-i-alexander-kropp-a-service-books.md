@@ -9,8 +9,8 @@ caption: "Contributed a question. "
 width_mm: 75
 height_mm: 112
 images:
-  - src: ../../assets/works/cover_whatquestion.jpg
-  - src: ../../assets/works/spread.jpg
+  - src: ../../assets/works/wqayrn_cover.jpg
+  - src: ../../assets/works/wqayrn_spread.jpg
 event_images: []
 order: 0
 draft: false
