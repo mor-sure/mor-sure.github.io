@@ -51,7 +51,7 @@ const fullImages = await Promise.all(
     data-frame
     style={`--cover-w: ${coverWidthPct}%; --cover-h: ${coverHeightPct}%`}
   >
-    <div class="slides" data-slides>
+    <div class="slides" data-slides tabindex="0" role="button" aria-label={`${plainTitle}: expand image`}>
       {
         images.map((slide, i) =>
           i === 0 ? (
@@ -100,7 +100,6 @@ const fullImages = await Promise.all(
         </>
       )
     }
-    <button class="expand" data-expand aria-label={`${plainTitle}: expand image`}>⤢</button>
     {images.length > 1 && <span class="count" data-count aria-hidden="true" />}
   </div>
 </figure>
@@ -186,18 +185,10 @@ work.querySelector('.work-toggle')?.addEventListener('keydown', (e) => {
     work.querySelector('[data-prev]')?.addEventListener('click', () => step(-1));
     work.querySelector('[data-next]')?.addEventListener('click', () => step(1));
 
-    // Clicking anywhere in the frame — outside the arrows/expand — advances.
-    frame.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('.nav, .expand')) return;
-      if (total > 1) step(1);
-    });
-
-    work.querySelector('[data-expand]')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      // Tracked locally rather than re-derived from current() each time:
-      // goToIndex's scroll is animated, so scrollLeft (which current() reads)
-      // hasn't caught up yet on the very next call — stepping through the
-      // lightbox quickly would render a stale slide until the scroll settled.
+    // Clic sur l'image (ou Entrée / Espace au clavier) : agrandissement.
+    // Tracked locally rather than re-derived from current() each time:
+    // goToIndex's scroll is animated, so scrollLeft hasn't caught up yet.
+    const openFull = () => {
       let i = current();
       (window as any).openLightbox(
         () => slides[i],
@@ -206,6 +197,15 @@ work.querySelector('.work-toggle')?.addEventListener('keydown', (e) => {
           goToIndex(i);
         }
       );
+    };
+    frame.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('.nav')) return;
+      openFull();
+    });
+    slidesEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      openFull();
     });
   });
 </script>

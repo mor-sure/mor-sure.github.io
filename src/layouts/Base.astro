@@ -51,7 +51,7 @@ const previewUrl = preview ? new URL(preview.src, Astro.site).href : undefined;
 
 <header class="site-header column"> 
 <h1 class="site-name"><a href="/">{site.name}</a></h1>
-<a href="#" id="bio-toggle" class="site-line">about</a>
+<div class="site-line site-nav"><a href="#" id="bio-toggle">about</a> · <a href="#" id="collab-toggle">collaborators</a></div>
 <a href={`mailto:${site.email}`} 
 class="site-line">{site.email}</a> 
 <a href={site.instagram_url} 
@@ -69,29 +69,27 @@ class="site-line" target="_blank" rel="noopener">bandcamp</a>
       <slot />
     </main>
 <script>
-document.getElementById('bio-toggle')?.addEventListener('click', (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  if (document.body.classList.contains('copyright-mode')) {
-    document.body.classList.remove('copyright-mode');
-  } else {
-    document.body.classList.toggle('bio-mode');
-  }
-});
-document.getElementById('copyright-toggle')?.addEventListener('click', (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  document.body.classList.toggle('copyright-mode');
-  document.body.classList.remove('bio-mode');
-});
+// Pages « about », « collaborators » et « Legal Notice » : une seule ouverte à la fois.
+// Un second clic sur le même lien, ou un clic ailleurs, la referme.
+const modes: Record<string, string> = {
+  'bio-toggle': 'bio-mode',
+  'collab-toggle': 'collab-mode',
+  'copyright-toggle': 'copyright-mode',
+};
+const allModes = Object.values(modes);
+for (const [id, mode] of Object.entries(modes)) {
+  document.getElementById(id)?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const wasOpen = document.body.classList.contains(mode);
+    document.body.classList.remove(...allModes);
+    if (!wasOpen) document.body.classList.add(mode);
+  });
+}
 document.addEventListener('click', (e) => {
   const target = e.target as Element;
-  if (document.body.classList.contains('bio-mode') && !target?.closest('#bio-toggle')) {
-    document.body.classList.remove('bio-mode');
-  }
-  if (document.body.classList.contains('copyright-mode') && !target?.closest('#copyright-toggle')) {
-    document.body.classList.remove('copyright-mode');
-  }
+  if (Object.keys(modes).some((id) => target?.closest(`#${id}`))) return;
+  document.body.classList.remove(...allModes);
 });
   // Balayage du doigt : le défilement horizontal des images passe aussi le projet en couleur.
   // Le défilement ne remonte pas dans le DOM, donc on l'écoute en phase de capture.
@@ -200,8 +198,7 @@ document.addEventListener('click', (e) => {
       return;
     }
 
-    const onFrame = target.closest('.frame') && !target.closest('.expand');
-    if (onFrame && work.querySelector('.nav')) work.dataset.color = '';
+    if (target.closest('.frame') && work.querySelector('.nav')) work.dataset.color = '';
   });
 </script>
 <footer style="text-align: center; padding: var(--space-4) 0;">

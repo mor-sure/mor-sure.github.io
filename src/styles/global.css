@@ -129,6 +129,18 @@ a {
   color: var(--hover);
 }
 
+/* Ligne « about · collaborators » : chaque lien prend le bleu séparément. */
+.site-nav:hover {
+  color: var(--ink);
+}
+.site-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-nav a:hover {
+  color: var(--hover);
+}
+
 /* --- liste des projets --------------------------------------------------- */
 
 .controls-row {
@@ -308,16 +320,15 @@ a {
 /* --- repères dans l'image ------------------------------------------------ */
 
 /* 16 px des bords partout, mesurés jusqu'aux lettres (text-box).
-   Textes et agrandissement 10 px, flèches 16 px. Tout s'inverse
-   automatiquement (blanc + difference) sur une image sombre. */
+   Textes 10 px, flèches 16 px. Tout s'inverse automatiquement
+   (blanc + difference) sur une image sombre. Un clic sur l'image
+   ouvre l'agrandissement. */
 
 /* Cachés tant que le script n'a pas pris le projet en main. */
-.nav,
-.expand {
+.nav {
   display: none;
 }
-.work[data-ready] .nav,
-.work[data-ready] .expand {
+.work[data-ready] .nav {
   display: flex;
 }
 
@@ -345,32 +356,6 @@ a {
 .next {
   right: 0;
   justify-content: flex-end;
-}
-
-.expand {
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-  align-items: center;
-  justify-content: flex-end;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #fff;
-  mix-blend-mode: difference;
-  font-size: 10px;
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-/* Zone de toucher d'environ 44 px autour du signe, sans le déplacer ni le grossir. */
-.expand::after {
-  content: '';
-  position: absolute;
-  inset: -17px;
 }
 
 .count {
@@ -407,27 +392,22 @@ a {
   pointer-events: none;
 }
 
-.frame:hover .nav,
-.frame:hover .expand {
+.frame:hover .nav {
   opacity: 0.7;
 }
 .nav:hover,
-.nav:focus-visible,
-.expand:hover,
-.expand:focus-visible {
+.nav:focus-visible {
   opacity: 1 !important;
 }
 
 /* Contour de focus : seulement au clavier, pas après un clic. */
-.nav:focus:not(:focus-visible),
-.expand:focus:not(:focus-visible) {
+.nav:focus:not(:focus-visible) {
   outline: none;
 }
 
 /* Téléphone : pas de survol, donc repères toujours visibles. */
 @media (hover: none) {
-  .nav,
-  .expand {
+  .nav {
     opacity: 1;
   }
 }
@@ -459,7 +439,6 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .nav,
-  .expand,
   .frame {
     transition: none;
   }
@@ -534,6 +513,33 @@ body.bio-mode .copyright-page {
   width: 100%;
   height: auto;
   margin-bottom: var(--space-1);
+}
+
+/* --- collaborateurs ------------------------------------------------------ */
+
+/* Liste alphabétique des noms balisés <c> dans les titres et légendes,
+   chacun suivi de ses projets (même style que la liste des projets). */
+.collaborators {
+  display: none;
+}
+body.collab-mode .collaborators {
+  display: block;
+}
+body.collab-mode .work,
+body.collab-mode .controls-row,
+body.collab-mode .about,
+body.collab-mode .copyright-page {
+  display: none;
+}
+
+.collaborator {
+  margin: 0 0 14px;
+}
+.collaborator-name,
+.collaborator-project {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.15;
 }
 
 /* --- copyright et mentions légales ---------------------------------------- */

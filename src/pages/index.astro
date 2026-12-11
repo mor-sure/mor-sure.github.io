@@ -5,13 +5,29 @@ import Base from '../layouts/Base.astro';
 import Work from '../components/Work.astro';
 import site from '../data/site.json';
 import { checkAspect, PAGE_WIDTH } from '../lib/scale';
-import { noOrphans } from '../lib/typo';
+import { noOrphans, plainText } from '../lib/typo';
 
 const works = (await getCollection('works', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.localeCompare(a.data.date)
 );
 
 checkAspect(works);
+
+// Collaborateurs : noms balisés <c>…</c> dans les titres et les légendes.
+// Chaque nom renvoie la liste des projets où il apparaît (du plus récent au plus ancien).
+const collaborators = new Map<string, { date: string; title: string }[]>();
+for (const work of works) {
+  const { title, date } = work.data;
+  const caption = 'caption' in work.data ? (work.data.caption ?? '') : '';
+  const names = [...`${title} ${caption}`.matchAll(/<c>([\s\S]*?)<\/c>/g)].map((m) => plainText(m[1]));
+  for (const name of new Set(names)) {
+    if (!collaborators.has(name)) collaborators.set(name, []);
+    collaborators.get(name)!.push({ date, title: title.replace(/<\/?c>/g, '') });
+  }
+}
+const people = [...collaborators.entries()].sort(([a], [b]) =>
+  a.localeCompare(b, 'en', { sensitivity: 'base' })
+);
 
 // The first work's opening image doubles as the social preview, whichever
 // shape that work is.
@@ -63,6 +79,21 @@ const photo = entry ? (await entry()).default : undefined;
     {site.photo_credit && <p class="about-credit">{site.photo_credit}</p>}
     {paragraphs.map((paragraph) => <p set:html={paragraph} />)}
   </section>
+<section class="collaborators" id="collaborators">
+  {
+    people.map(([name, projects]) => (
+      <div class="collaborator">
+        <p class="collaborator-name">{name}</p>
+        {projects.map((p) => (
+          <p class="collaborator-project">
+            <span class="work-date">{'’' + p.date.slice(2).replace('-', '.')}</span>
+            <span set:html={noOrphans(` ${p.title}.`)} />
+          </p>
+        ))}
+      </div>
+    ))
+  }
+</section>
 <section class="copyright-page" id="copyright">
   <p set:html={copyright} />
   <p class="legal-notice">

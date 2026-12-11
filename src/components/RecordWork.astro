@@ -38,7 +38,7 @@ const fullImages = await Promise.all(
     data-frame
     style={`--cover-w: ${coverWidthPct}%; --cover-h: ${coverHeightPct}%`}
   >
-    <div class="slides" data-slides>
+    <div class="slides" data-slides tabindex="0" role="button" aria-label={`${plainTitle}: expand image`}>
       {
         images.map((slide, i) => (
           <div class="slide" data-cover data-full={fullImages[i].src}>
@@ -65,7 +65,6 @@ const fullImages = await Promise.all(
     <button class="nav next" data-next aria-label={`${plainTitle}: next image`}>
       ›
     </button>
-    <button class="expand" data-expand aria-label={`${plainTitle}: expand image`}>⤢</button>
     <span class="count" data-count aria-hidden="true" />
   </div>
 </figure>
@@ -135,13 +134,10 @@ const fullImages = await Promise.all(
     work.querySelector('[data-prev]')?.addEventListener('click', () => step(-1));
     work.querySelector('[data-next]')?.addEventListener('click', () => step(1));
 
-    frame.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('.nav, .expand')) return;
-      step(1);
-    });
-
-    work.querySelector('[data-expand]')?.addEventListener('click', (e) => {
-      e.stopPropagation();
+    // Clic sur l'image (ou Entrée / Espace au clavier) : agrandissement.
+    // Tracked locally rather than re-derived from current() each time:
+    // goToIndex's scroll is animated, so scrollLeft hasn't caught up yet.
+    const openFull = () => {
       let i = current();
       (window as any).openLightbox(
         () => slides[i],
@@ -150,6 +146,15 @@ const fullImages = await Promise.all(
           goToIndex(i);
         }
       );
+    };
+    frame.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('.nav')) return;
+      openFull();
+    });
+    slidesEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      openFull();
     });
   });
 </script>
