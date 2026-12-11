@@ -4,8 +4,8 @@ title: <i>Precious</i>, WIP Magazine 09
 date: 2023-11
 categories:
   - magazines
-caption: Interviewed director Joaquim Bayle, following the premiere of the skate
-  film <i>Precious</i>.
+caption: Interviewed director <c>Joaquim Bayle</c>, following the premiere of
+  the skate film <i>Precious</i>.
 width_mm: 210
 height_mm: 280
 images:
