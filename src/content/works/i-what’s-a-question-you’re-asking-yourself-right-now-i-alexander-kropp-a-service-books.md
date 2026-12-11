@@ -1,7 +1,7 @@
 ---
 type: print
-title: <i>What’s a Question You’re Asking Yourself Right Now?</i>, Alexander
-  Kropp & A Service Books
+title: <i>What’s a Question You’re Asking Yourself Right Now?</i>, <c>Alexander
+  Kropp</c> & A Service Books
 date: 2026-04
 categories:
   - features
