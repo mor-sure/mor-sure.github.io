@@ -1,15 +1,14 @@
 ---
 type: print
-title: <i>Manifesto in Suspens</i>, oútis aka Marie Damageux & Martin Sigler
+title: <i>Manifeste en Suspens</i>, oútis aka <c>Marie Damageux</c> & Martin Sigler
 date: 2024-10
 categories:
   - monographs
-caption: "Co-published with BlackMass Publishing. The <i>Manifesto in
-  Suspens</i> invites the reader to reflect on their material conditions of
-  existence in order to understand how to break free. As part of the broader
-  framework of ‘Black existence’, Oútis and BlackMass Publishing propose the
-  creation of a new aesthetic, inextricably linked to a non-capitalist approach.
-  Purchase here. "
+caption: Co-published with <c>BlackMass Publishing</c>. The <i>Manifeste en
+  Suspens</i> invites readers to reflect on the material conditions of their
+  existence in order to understand how to break free from them. Within the
+  broader framework of "Black existence," Oútis and BlackMass Publishing propose
+  a new aesthetic, one inextricably linked to a non-capitalist approach.
 width_mm: 65
 height_mm: 132
 images:
