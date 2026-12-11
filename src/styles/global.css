@@ -517,8 +517,8 @@ body.bio-mode .copyright-page {
 
 /* --- collaborateurs ------------------------------------------------------ */
 
-/* Noms balisés <c> dans les titres et légendes, un par ligne,
-   par ordre alphabétique. */
+/* Noms balisés <c> (personnes, triées par nom de famille) et <o>
+   (marques, triées par premier mot), un par ligne. */
 .collaborators {
   display: none;
 }

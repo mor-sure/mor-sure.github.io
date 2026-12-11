@@ -13,16 +13,28 @@ const works = (await getCollection('works', ({ data }) => !data.draft)).sort(
 
 checkAspect(works);
 
-// Collaborateurs : noms balisés <c>…</c> dans les titres et les légendes,
-// réunis sans doublon et triés par ordre alphabétique.
-const people = [
-  ...new Set(
-    works.flatMap((work) => {
-      const caption = 'caption' in work.data ? (work.data.caption ?? '') : '';
-      return [...`${work.data.title} ${caption}`.matchAll(/<c>([\s\S]*?)<\/c>/g)].map((m) => plainText(m[1]));
-    })
-  ),
-].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+// Collaborateurs : noms balisés dans les titres et les légendes, réunis sans doublon.
+// <c>Prénom Nom</c> : personne, triée par nom de famille (particule comprise : De Bréchard).
+// <o>Nom de marque</o> : marque ou organisation, triée par son premier mot.
+const PARTICLES = new Set(['de', 'du', 'des', 'da', 'di', 'del', 'della', 'van', 'von', 'der', 'den', 'ten', 'ter', 'le', 'la']);
+const sortKey = (name: string, person: boolean) => {
+  if (!person) return name;
+  const words = name.split(/\s+/);
+  let i = words.length - 1;
+  while (i > 1 && PARTICLES.has(words[i - 1].toLowerCase())) i--;
+  return [...words.slice(i), ...words.slice(0, i)].join(' ');
+};
+const collaborators = new Map<string, string>();
+for (const work of works) {
+  const caption = 'caption' in work.data ? (work.data.caption ?? '') : '';
+  for (const m of `${work.data.title} ${caption}`.matchAll(/<(c|o)>([\s\S]*?)<\/\1>/g)) {
+    const name = plainText(m[2]);
+    collaborators.set(name, sortKey(name, m[1] === 'c'));
+  }
+}
+const people = [...collaborators.keys()].sort((a, b) =>
+  collaborators.get(a)!.localeCompare(collaborators.get(b)!, 'en', { sensitivity: 'base' })
+);
 
 // The first work's opening image doubles as the social preview, whichever
 // shape that work is.
