@@ -1,7 +1,7 @@
 ---
 type: print
 title: <i>Mixed Media</i>, WIP Magazine 10
-date: 2024-10
+date: 2024-06
 categories:
   - magazines
 caption: Interviewed Hanabi, the visual art duo formed by <c>Ben Dorado</c> and
