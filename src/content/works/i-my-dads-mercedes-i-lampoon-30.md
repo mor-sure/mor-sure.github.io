@@ -4,7 +4,7 @@ title: <i>My Dad's Mercedes</i>, Lampoon 30
 date: 2024-11
 categories:
   - magazines
-caption: "Interviewed contemporary artist Selma Selman. "
+caption: "Interviewed contemporary artist <c>Selma Selman</c>. "
 width_mm: 242
 height_mm: 320
 images:
