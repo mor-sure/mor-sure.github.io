@@ -17,12 +17,15 @@ checkAspect(works);
 // <c>Prénom Nom</c> : personne, triée par nom de famille (particule comprise : De Bréchard).
 // <o>Nom de marque</o> : marque ou organisation, triée par son premier mot.
 const PARTICLES = new Set(['de', 'du', 'des', 'da', 'di', 'del', 'della', 'van', 'von', 'der', 'den', 'ten', 'ter', 'le', 'la']);
+const SUFFIXES = new Set(['jr.', 'jr', 'sr.', 'sr', 'ii', 'iii', 'iv']);
 const sortKey = (name: string, person: boolean) => {
   if (!person) return name;
   const words = name.split(/\s+/);
-  let i = words.length - 1;
+  let end = words.length;
+  while (end > 2 && SUFFIXES.has(words[end - 1].toLowerCase())) end--;
+  let i = end - 1;
   while (i > 1 && PARTICLES.has(words[i - 1].toLowerCase())) i--;
-  return [...words.slice(i), ...words.slice(0, i)].join(' ');
+  return [...words.slice(i, end), ...words.slice(0, i), ...words.slice(end)].join(' ');
 };
 const collaborators = new Map<string, string>();
 for (const work of works) {

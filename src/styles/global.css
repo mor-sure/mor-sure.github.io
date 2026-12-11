@@ -204,6 +204,12 @@ a {
   display: inline;
 }
 
+/* <h>…</h> : texte caché dans la légende (par exemple un nom de collaborateur
+   qui doit figurer dans la liste « collaborators » sans apparaître ici). */
+h {
+  display: none;
+}
+
 /* Titre de projet : h2 + élément « bouton » (role="button"), sans changement
    visuel. Un vrai <button> forme un bloc : la légende passerait à la ligne
    après un titre long. */
