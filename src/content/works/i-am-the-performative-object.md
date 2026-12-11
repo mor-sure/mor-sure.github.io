@@ -6,8 +6,8 @@ categories:
   - monographs
 caption: <i>I Am the Performative Object</i> is a process, a 'mise en abyme' of
   an object that creates a (performative) object to become a human in its own
-  right. Graphic design with Raphael Wicki, and Nadine Wetzel. Illustration by
-  Lucie De Bréchard. Purchase <a
+  right. Graphic design with <c>Raphael Wicki</c>, and <c>Nadine Wetzel</c>.
+  Illustration by <c>Lucie De Bréchard</c>. Purchase <a
   href="https://martinsigler.bandcamp.com/merch/i-am-the-performative-object-2"
   target="_blank" rel="noopener">here</a>.
 width_mm: 110
