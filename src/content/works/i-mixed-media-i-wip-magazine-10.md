@@ -4,8 +4,8 @@ title: <i>Mixed Media</i>, WIP Magazine 10
 date: 2024-10
 categories:
   - magazines
-caption: "Interviewed Hanabi, the visual art duo formed by Ben Dorado and Pablo
-  Jomaron. "
+caption: Interviewed Hanabi, the visual art duo formed by <c>Ben Dorado</c> and
+  <c>Pablo Jomaron</c>.
 width_mm: 210
 height_mm: 280
 images:
