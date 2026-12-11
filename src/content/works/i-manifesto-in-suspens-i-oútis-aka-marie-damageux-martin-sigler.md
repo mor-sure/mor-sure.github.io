@@ -7,7 +7,7 @@ categories:
 caption: <h><c>Yusuf Hassan</c></h>Co-published with <o>BlackMass
   Publishing</o>. The <i>Manifeste en Suspens</i> invites readers to reflect on
   the material conditions of their existence in order to understand how to break
-  free from them. Within the broader framework of "Black existence," Oútis and
+  free from them. Within the broader framework of "Black existence," oútis and
   BlackMass Publishing propose a new aesthetic, one inextricably linked to a
   non-capitalist approach.
 width_mm: 65
