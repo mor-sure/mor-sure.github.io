@@ -5,11 +5,12 @@ date: 2025-06
 categories:
   - magazines
 caption: "Contributed an article on DJ Mehdi's Espionnage era. Based on
-  interviews with curator Charlotte Dutoit, DJ Feadz, music entrepreneur Olivier
-  Rosset, and graphic designer Alexander Wise. It has been published around the
-  release of director Thibaut de Longeville's documentary <i>DJ Mehdi: Made in
-  France</i>. Elsewhere, interviews feature musician Implaccable, fashion
-  designer Paola Buendia, and photographer Laurent Segretier."
+  interviews with curator <c>Charlotte Dutoit</c>, <c>DJ Feadz</c>, music
+  entrepreneur <c>Olivier Rosset</c>, and graphic designer <c>Alexander
+  Wise</c>. It has been published around the release of director Thibaut de
+  Longeville's documentary <i>DJ Mehdi: Made in France</i>. Elsewhere,
+  interviews feature musician <c>Implaccable</c>, fashion designer <c>Paola
+  Buendia</c>, and photographer <c>Laurent Segretier</c>."
 width_mm: 210
 height_mm: 280
 images:
