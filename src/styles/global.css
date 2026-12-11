@@ -517,8 +517,8 @@ body.bio-mode .copyright-page {
 
 /* --- collaborateurs ------------------------------------------------------ */
 
-/* Liste alphabétique des noms balisés <c> dans les titres et légendes,
-   chacun suivi de ses projets (même style que la liste des projets). */
+/* Noms balisés <c> dans les titres et légendes, un par ligne,
+   par ordre alphabétique. */
 .collaborators {
   display: none;
 }
@@ -532,11 +532,7 @@ body.collab-mode .copyright-page {
   display: none;
 }
 
-.collaborator {
-  margin: 0 0 14px;
-}
-.collaborator-name,
-.collaborator-project {
+.collaborators p {
   margin: 0;
   font-size: 14px;
   line-height: 1.15;
