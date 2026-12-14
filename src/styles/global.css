@@ -7,11 +7,11 @@
 
 /* --- polices ------------------------------------------------------------- */
 
-/* Kormelink : seulement pour le nom du site et les noms balisés <c>
-   (le reste du texte est en Helvetica Neue).
+/* Kormelink : seulement pour le nom du site (le reste du texte est en
+   Helvetica Neue).
    Licence web : les fichiers n'entrent jamais dans le dépôt (voir .gitignore
    et .github/workflows/deploy.yml). Ils sont ajoutés au build depuis deux
-   secrets ; sans eux (développement local), ces noms passent en serif. */
+   secrets ; sans eux (développement local), le nom passe en serif. */
 @font-face {
   font-family: 'Kormelink';
   src: url('/fonts/kormelink-roman.woff2') format('woff2');
@@ -36,10 +36,8 @@
   --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --serif: 'Kormelink', serif;
 
-  /* Texte : une seule taille et une seule graisse partout (13 px, regular).
-     Kormelink (nom du site, noms en <c>) est agrandi de 10 % : ses minuscules
-     (46,9 % du corps) ont alors la même hauteur que celles de Helvetica Neue. */
-  --text: 13px;
+  /* Texte : une seule taille et une seule graisse partout (12 px, regular). */
+  --text: 12px;
 
   /* Zéro sur ordinateur ; sur téléphone, marge entre le contenu et l'écran. */
   --gutter: 0px;
@@ -207,12 +205,6 @@ a {
 }
 .work-line i::after {
   content: '”';
-}
-
-/* Noms balisés <c> : en Kormelink, agrandi pour s'aligner sur Helvetica. */
-c {
-  font-family: var(--serif);
-  font-size: 1.1em;
 }
 
 .caption-full {
