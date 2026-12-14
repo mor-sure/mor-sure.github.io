@@ -37,7 +37,7 @@
   --serif: 'Kormelink', serif;
 
   /* Texte : une seule taille et une seule graisse partout (12 px, regular). */
-  --text: 12,5px;
+  --text: 12.5px;
 
   /* Zéro sur ordinateur ; sur téléphone, marge entre le contenu et l'écran. */
   --gutter: 0px;
