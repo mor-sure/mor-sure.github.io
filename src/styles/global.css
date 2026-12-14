@@ -124,7 +124,7 @@ a {
   margin-top: 0;
   font-size: var(--text);
   font-weight: 400 !important;
-  line-height: 1.4;
+  line-height: 1.15;
   color: var(--ink);
   text-decoration: none;
   cursor: pointer;
@@ -195,15 +195,18 @@ a {
   margin-right: 4px;
 }
 
-/* Titres d'œuvres (<i> dans les titres et les légendes) : guillemets
-   typographiques au lieu de l'italique. Le contenu garde ses balises <i>. */
-.work-line i {
+/* Titres d'œuvres (<i> dans les titres et les légendes, <em> dans la bio) :
+   guillemets typographiques au lieu de l'italique. Le contenu garde ses balises. */
+.work-line i,
+.about em {
   font-style: normal;
 }
-.work-line i::before {
+.work-line i::before,
+.about em::before {
   content: '“';
 }
-.work-line i::after {
+.work-line i::after,
+.about em::after {
   content: '”';
 }
 
@@ -584,7 +587,7 @@ footer {
 }
 
 .footer-copyright {
-  font-size: var(--text);
+  font-size: 10px;
   font-weight: 400;
   color: var(--ink);
   text-decoration: none;
