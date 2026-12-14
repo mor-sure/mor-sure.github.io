@@ -18,6 +18,7 @@ const works = defineCollection({
             z.object({
               src: image(),
               alt: z.string().optional(),
+              smooth: z.boolean().optional(),
             })
           )
           .min(1),
@@ -50,6 +51,7 @@ const works = defineCollection({
         src: image(),
         alt: z.string().optional(),
         credit: z.string().optional(),
+        smooth: z.boolean().optional(),
       })
     )
     .min(1),
@@ -69,6 +71,7 @@ const works = defineCollection({
             z.object({
               src: image(),
               alt: z.string().optional(),
+              smooth: z.boolean().optional(),
             })
           )
           .length(2),

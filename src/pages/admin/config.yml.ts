@@ -95,6 +95,7 @@ collections:
         fields:
           - { name: src, label: Scan, widget: image }
           - { name: alt, label: Alt text, widget: string, required: false }
+          - { name: smooth, label: Lisser l’aperçu, widget: boolean, required: false, default: false, hint: 'À cocher si une texture fine (toile, trame) fait un quadrillage dans le cadre. L’agrandissement reste net.' }
       - name: event_images
         label: 'Event only — images'
         label_singular: Photo
@@ -106,6 +107,7 @@ collections:
           - { name: src, label: Photo, widget: image }
           - { name: alt, label: Alt text, widget: string, required: false }
           - { name: credit, label: Credit, widget: string, required: false, hint: 'e.g. "Photo: Andrew White"' }
+          - { name: smooth, label: Lisser l’aperçu, widget: boolean, required: false, default: false, hint: 'À cocher si une texture fine (toile, trame) fait un quadrillage dans le cadre. L’agrandissement reste net.' }
       - name: url
         label: 'Online only — link'
         widget: string

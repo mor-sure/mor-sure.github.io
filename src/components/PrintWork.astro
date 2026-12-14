@@ -58,6 +58,7 @@ const fullImages = await Promise.all(
             <div class="slide" data-cover data-full={fullImages[i].src}>
               <Picture
                 src={slide.src}
+                smooth={slide.smooth}
                 formats={['avif', 'webp']}
                 fallbackFormat="jpeg"
                 width={coverWidthPx}
@@ -73,6 +74,7 @@ const fullImages = await Promise.all(
             <div class="slide" data-full={fullImages[i].src}>
               <Picture
                 src={slide.src}
+                smooth={slide.smooth}
                 formats={['avif', 'webp']}
                 fallbackFormat="jpeg"
                 width={PAGE_WIDTH}
