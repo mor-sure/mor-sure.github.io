@@ -119,10 +119,12 @@ a {
   text-decoration: none;
 }
 
+/* Un demi-pixel de moins que le reste : en bloc isolé, l'en-tête paraît
+   plus gros que la liste à taille égale. */
 .site-line {
   display: block;
   margin: 0 0 4px;
-  font-size: var(--text);
+  font-size: 12px;
   font-weight: 400 !important;
   line-height: 1.15;
   color: var(--ink);
