@@ -7,9 +7,11 @@
 
 /* --- polices ------------------------------------------------------------- */
 
-/* Licence web : les fichiers n'entrent jamais dans le dépôt (voir .gitignore
+/* Kormelink : seulement pour le nom du site et les noms balisés <c>
+   (le reste du texte est en Helvetica Neue).
+   Licence web : les fichiers n'entrent jamais dans le dépôt (voir .gitignore
    et .github/workflows/deploy.yml). Ils sont ajoutés au build depuis deux
-   secrets ; sans eux (développement local), le texte passe en serif. */
+   secrets ; sans eux (développement local), ces noms passent en serif. */
 @font-face {
   font-family: 'Kormelink';
   src: url('/fonts/kormelink-roman.woff2') format('woff2');
@@ -32,6 +34,12 @@
   --bg: #fff;
   --hover: #2a4195;
   --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'Kormelink', serif;
+
+  /* Texte : une seule taille et une seule graisse partout (13 px, regular).
+     Kormelink (nom du site, noms en <c>) est agrandi de 10 % : ses minuscules
+     (46,9 % du corps) ont alors la même hauteur que celles de Helvetica Neue. */
+  --text: 13px;
 
   /* Zéro sur ordinateur ; sur téléphone, marge entre le contenu et l'écran. */
   --gutter: 0px;
@@ -69,9 +77,9 @@ body {
   padding: 1.5rem 0 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Kormelink', serif;
+  font-family: var(--sans);
   font-weight: 400;
-  font-size: var(--sm);
+  font-size: var(--text);
   line-height: 1.2;
   min-height: 100vh;
   display: flex;
@@ -100,7 +108,8 @@ a {
   display: block;
   margin-top: 0;
   margin-bottom: calc(var(--space-2) * 0.8);
-  font-size: 15px;
+  font-family: var(--serif);
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.3;
   color: var(--ink);
@@ -115,8 +124,7 @@ a {
 .site-line {
   display: block;
   margin-top: 0;
-  font-family: var(--sans);
-  font-size: 12px;
+  font-size: var(--text);
   font-weight: 400 !important;
   line-height: 1.4;
   color: var(--ink);
@@ -152,9 +160,8 @@ a {
 }
 
 .toggle-all {
-  font-family: var(--sans);
   font-weight: 400;
-  font-size: 12px;
+  font-size: var(--text);
   color: var(--ink);
   text-decoration: none;
   cursor: pointer;
@@ -171,8 +178,7 @@ a {
 .work-line {
   display: block;
   padding: 0;
-  font-size: 14px;
-  font-weight: 300;
+  font-size: var(--text);
   line-height: 1.15;
   text-decoration: none;
   cursor: pointer;
@@ -189,12 +195,24 @@ a {
 .work-date {
   display: inline;
   margin-right: 4px;
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 400;
 }
-.work-title {
-  font-weight: normal;
+
+/* Titres d'œuvres (<i> dans les titres et les légendes) : guillemets
+   typographiques au lieu de l'italique. Le contenu garde ses balises <i>. */
+.work-line i {
+  font-style: normal;
+}
+.work-line i::before {
+  content: '“';
+}
+.work-line i::after {
+  content: '”';
+}
+
+/* Noms balisés <c> : en Kormelink, agrandi pour s'aligner sur Helvetica. */
+c {
+  font-family: var(--serif);
+  font-size: 1.1em;
 }
 
 .caption-full {
@@ -506,12 +524,10 @@ body.bio-mode .copyright-page {
 
 .about p {
   max-width: 78ch;
-  font-size: 14px;
+  font-size: var(--text);
   line-height: 1.4;
 }
 .about p.about-credit {
-  font-family: var(--sans);
-  font-size: 12px;
   color: var(--ink);
 }
 .about img {
@@ -540,7 +556,7 @@ body.collab-mode .copyright-page {
 
 .collaborators p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text);
   line-height: 1.15;
 }
 
@@ -561,8 +577,7 @@ body.copyright-mode .about {
 
 .copyright-page p {
   margin: 0;
-  font-family: var(--sans);
-  font-size: 12px;
+  font-size: var(--text);
   line-height: 1.4;
 }
 .copyright-page .legal-notice {
@@ -577,8 +592,7 @@ footer {
 }
 
 .footer-copyright {
-  font-family: var(--sans);
-  font-size: 10px;
+  font-size: var(--text);
   font-weight: 400;
   color: var(--ink);
   text-decoration: none;

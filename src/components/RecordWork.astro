@@ -47,6 +47,7 @@ const fullImages = await Promise.all(
               smooth={slide.smooth}
               formats={['avif', 'webp']}
               fallbackFormat="jpeg"
+              quality={slide.smooth ? 80 : undefined}
               width={coverWidthPx}
               height={coverHeightPx}
               densities={[1, 2]}
