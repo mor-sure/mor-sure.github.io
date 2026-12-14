@@ -14,9 +14,6 @@ width_mm: 65
 height_mm: 132
 images:
   - src: ../../assets/works/manifeste_cover.jpg
-  - src: ../../assets/works/manifeste_spread-1.jpg
-  - src: ../../assets/works/manifeste_spread-2.jpg
-  - src: ../../assets/works/manifeste_spread-3.jpg
 order: 0
 draft: false
 ---
