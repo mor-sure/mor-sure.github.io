@@ -1,6 +1,6 @@
 ---
 type: print
-title: <i>Godspeed You Black Emperor</i>, Blue Moon 12.
+title: <i>Godspeed You Black Emperor</i>, Blue Moon 12
 date: 2026-12
 categories:
   - magazines
