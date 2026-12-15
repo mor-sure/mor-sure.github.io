@@ -623,6 +623,17 @@ footer {
   }
 }
 
+/* Safari : césure aussi, sans limites (il ne sait pas les appliquer). */
+@supports (-webkit-hyphens: auto) and (not (hyphenate-limit-chars: auto)) {
+  .about p,
+  .copyright-page p,
+  .work-line,
+  .event-credit {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+}
+
 /* --- téléphone ----------------------------------------------------------- */
 
 @media (max-width: 640px) {
