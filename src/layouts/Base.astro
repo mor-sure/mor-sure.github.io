@@ -60,7 +60,7 @@ class="site-line" target="_blank" rel="noopener">{site.instagram}</a>
 class="site-line" target="_blank" rel="noopener">bandcamp</a> 
 </header>
 
-<div id="lightbox" class="lightbox">
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image">
   <button class="lightbox-close" aria-label="Close">×</button>
   <img class="lightbox-img" alt="" />
 </div>
@@ -105,10 +105,16 @@ document.addEventListener('click', (e) => {
 </script>
 <script>
   let activeStep: ((direction: 1 | -1) => void) | null = null;
+  // Élément qui avait le focus avant l'agrandissement : il le retrouve à la fermeture.
+  let returnFocus: HTMLElement | null = null;
 
   function closeLightbox() {
-    document.getElementById('lightbox')?.classList.remove('active');
+    const box = document.getElementById('lightbox');
+    if (!box?.classList.contains('active')) return;
+    box.classList.remove('active');
     activeStep = null;
+    returnFocus?.focus({ preventScroll: true });
+    returnFocus = null;
   }
 
   function openLightbox(getActiveSlide: () => HTMLElement | undefined, step: (direction: 1 | -1) => void) {
@@ -129,7 +135,10 @@ document.addEventListener('click', (e) => {
       render();
     };
     render();
+    returnFocus = document.activeElement as HTMLElement | null;
     box.classList.add('active');
+    // Le focus passe dans l'agrandissement, sur son seul bouton (Fermer).
+    box.querySelector<HTMLElement>('.lightbox-close')?.focus({ preventScroll: true });
   }
 
     // Balayage du doigt dans l'agrandissement : vers la gauche = image suivante,
@@ -172,6 +181,11 @@ document.addEventListener('click', (e) => {
     activeStep?.(1);
   });
   document.addEventListener('keydown', (e) => {
+    // Tab reste dans l'agrandissement tant qu'il est ouvert.
+    if (e.key === 'Tab' && activeStep) {
+      e.preventDefault();
+      document.querySelector<HTMLElement>('#lightbox .lightbox-close')?.focus();
+    }
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowRight') activeStep?.(1);
     if (e.key === 'ArrowLeft') activeStep?.(-1);

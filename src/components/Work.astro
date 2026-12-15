@@ -21,3 +21,8 @@ const { work, eager = false } = Astro.props;
     <PrintWork work={work as PrintWorkEntry} eager={eager} />
   )
 }
+
+<script>
+  // Carrousel commun aux projets print, event et record.
+  import '../lib/carousel';
+</script>

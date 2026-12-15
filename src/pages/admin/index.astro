@@ -19,7 +19,15 @@
   </head>
   <body>
     <!-- Pinned exactly: a version range resolves at page load, so the CMS could
-         change under the editor with no commit, and makes SRI impossible. -->
-    <script is:inline src="https://unpkg.com/decap-cms@3.15.1/dist/decap-cms.js"></script>
+         change under the editor with no commit, and makes SRI impossible.
+         integrity = empreinte du fichier de cette version : si unpkg servait
+         un autre fichier, le navigateur refuserait de le charger. À recalculer
+         à chaque changement de version. -->
+    <script
+      is:inline
+      src="https://unpkg.com/decap-cms@3.15.1/dist/decap-cms.js"
+      integrity="sha384-in6eHztHveqQ7uMZ1fDaKlDmacQLFuLH2wWrFTiymyuS8zQ5bixwL8U3AeRi8h/L"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>

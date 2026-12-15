@@ -34,7 +34,7 @@ const fullImages = await Promise.all(
   </div>
 
   <div
-    class="frame on-cover"
+    class="frame"
     data-frame
     style={`--cover-w: ${coverWidthPct}%; --cover-h: ${coverHeightPct}%`}
   >
@@ -59,11 +59,7 @@ const fullImages = await Promise.all(
               />
             </div>
           ) : (
-            <div
-              class="slide"
-              data-full={fullImages[i].src}
-              data-ratio={(slide.src.width / slide.src.height).toFixed(4)}
-            >
+            <div class="slide" data-full={fullImages[i].src}>
               <Picture
                 src={slide.src}
                 smooth={slide.smooth}
@@ -99,102 +95,3 @@ const fullImages = await Promise.all(
     {images.length > 1 && <span class="count" data-count aria-hidden="true" />}
   </div>
 </figure>
-
-<script>
-  document.querySelectorAll<HTMLElement>('.work-event').forEach((work) => {
-    const slidesEl = work.querySelector<HTMLElement>('[data-slides]');
-    const frame = work.querySelector<HTMLElement>('[data-frame]');
-    if (!slidesEl || !frame) return;
-
-    const slides = [...slidesEl.children] as HTMLElement[];
-    const total = slides.length;
-
-    work.querySelector('.work-line')?.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('a')) return;
-      work.classList.toggle('expanded');
-      work.querySelector('.work-toggle')?.setAttribute('aria-expanded', String(work.classList.contains('expanded')));
-    });
-    // Clavier : Entrée ou Espace sur le titre ouvre et ferme le projet.
-    work.querySelector('.work-toggle')?.addEventListener('keydown', (e) => {
-      const key = (e as KeyboardEvent).key;
-      if (key !== 'Enter' && key !== ' ') return;
-      e.preventDefault();
-      (e.currentTarget as HTMLElement).click();
-    });
-
-    work.dataset.ready = '';
-
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    let hasClone = false;
-    if (total > 1) {
-      slidesEl.append(slides[0].cloneNode(true));
-      hasClone = true;
-    }
-
-    const domIndex = () => Math.round(slidesEl.scrollLeft / slidesEl.clientWidth);
-    const current = () => domIndex() % total;
-
-    const syncFrameRatio = () => {
-      const i = current();
-      const ratio = slides[i]?.dataset.ratio;
-      frame.style.aspectRatio = i === 0 || !ratio ? '' : ratio;
-    };
-
-    const goToIndex = (i: number) => {
-      const next = (i + total) % total;
-      slidesEl.scrollTo({ left: next * slidesEl.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
-    };
-
-    const step = (direction: 1 | -1) => {
-      const target = domIndex() + direction;
-      const wrapped = hasClone && direction < 0 && target < 0 ? total - 1 : target;
-      slidesEl.scrollTo({ left: wrapped * slidesEl.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
-    };
-
-    if (hasClone) {
-      slidesEl.addEventListener('scrollend', () => {
-        if (domIndex() === total) slidesEl.scrollLeft = 0;
-      });
-    }
-
-    // Compteur (1/2…) mis à jour au défilement.
-    if (total > 1) {
-      const count = work.querySelector<HTMLElement>('[data-count]');
-      if (count) count.textContent = `1/${total}`;
-      slidesEl.addEventListener('scroll', () => {
-        const i = current();
-        if (count) count.textContent = `${i + 1}/${total}`;
-        frame?.classList.toggle('on-cover', i === 0);
-      });
-    } else {
-      slidesEl.addEventListener('scroll', syncFrameRatio);
-    }
-
-    work.querySelector('[data-prev]')?.addEventListener('click', () => step(-1));
-    work.querySelector('[data-next]')?.addEventListener('click', () => step(1));
-
-    // Clic sur l'image (ou Entrée / Espace au clavier) : agrandissement.
-    // Tracked locally rather than re-derived from current() each time:
-    // goToIndex's scroll is animated, so scrollLeft hasn't caught up yet.
-    const openFull = () => {
-      let i = current();
-      (window as any).openLightbox(
-        () => slides[i],
-        (direction: 1 | -1) => {
-          i = (i + direction + total) % total;
-          goToIndex(i);
-        }
-      );
-    };
-    frame.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('.nav')) return;
-      openFull();
-    });
-    slidesEl.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      e.preventDefault();
-      openFull();
-    });
-  });
-</script>
