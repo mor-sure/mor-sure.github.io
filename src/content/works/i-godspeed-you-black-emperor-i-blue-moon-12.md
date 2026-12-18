@@ -4,9 +4,8 @@ title: <i>Godspeed You Black Emperor</i>, Blue Moon 12
 date: 2026-12
 categories:
   - magazines
-caption: <h><c>Leah Gudmundson</c></h>Interviewed artist <c>Ladji Diaby</c>
-  about his exhibition <i>Godspeed You Black Emperor</i> at Crèvecœur, Paris
-  (11.09.26–28.11.26).
+caption: <h><c>Leah Gudmundson</c></h>Interviewed artist <c>Ladji Diaby</c> on
+  the occasion of his exhibition at Crèvecœur, Paris (11.09.26–28.11.26).
 width_mm: 255
 height_mm: 325
 images:
