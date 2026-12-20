@@ -68,6 +68,8 @@ class="site-line" target="_blank" rel="noopener">bandcamp</a>
     <main class="column">
       <slot />
     </main>
+
+<a href="#" id="to-top" class="to-top">top ↑</a>
 <script>
 // Pages « about », « collaborators » et « Legal Notice » : une seule ouverte à la fois.
 // Un second clic sur le même lien, ou un clic ailleurs, la referme.
@@ -90,6 +92,20 @@ document.addEventListener('click', (e) => {
   const target = e.target as Element;
   if (Object.keys(modes).some((id) => target?.closest(`#${id}`))) return;
   document.body.classList.remove(...allModes);
+});
+
+// Lien « top ↑ » : apparaît après environ un écran de défilement, remonte en
+// haut de page (sans animation si « Réduire les animations » est activé) et
+// rend le focus au nom du site.
+const toTop = document.getElementById('to-top');
+const syncToTop = () => toTop?.classList.toggle('visible', window.scrollY > window.innerHeight);
+window.addEventListener('scroll', syncToTop, { passive: true });
+syncToTop();
+toTop?.addEventListener('click', (e) => {
+  e.preventDefault();
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+  document.querySelector<HTMLElement>('.site-name a')?.focus({ preventScroll: true });
 });
   // Balayage du doigt : le défilement horizontal des images passe aussi le projet en couleur.
   // Le défilement ne remonte pas dans le DOM, donc on l'écoute en phase de capture.

@@ -598,6 +598,41 @@ footer {
   color: var(--hover);
 }
 
+/* --- lien « top ↑ » ------------------------------------------------------ */
+
+/* Fixe en bas à droite, le texte à 16 px des bords (marge moins le
+   rembourrage du fond, plus la zone de sécurité de l'iPhone). Fond blanc
+   pour rester lisible au-dessus des images. Masqué en haut de page, il
+   apparaît en fondu après environ un écran de défilement. */
+.to-top {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 10;
+  padding: 2px 4px;
+  background: var(--bg);
+  font-size: 12px;
+  line-height: 1.15;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+.to-top:hover {
+  color: var(--hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top {
+    transition: none;
+  }
+}
+
 /* --- typographie --------------------------------------------------------- */
 
 /* Pas de césure par défaut, lignes équilibrées. */
